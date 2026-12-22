@@ -1,12 +1,12 @@
 "use client";
 
-import { m, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { m, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { container, process, site } from "@/lib/site";
 import { Button, Reveal, SectionHead } from "./ui";
 
 /**
- * Process steps on a timeline that fills as you scroll.
+ * Process steps on a timeline that fills as you scroll down and empties as you scroll up.
  *
  * Desktop (lg+): the section pins for a stretch of scroll and a lime line sweeps left to right
  * across four nodes; each step lights up as the line reaches its node.
@@ -57,19 +57,12 @@ export function ProcessTimeline() {
   const { scrollYProgress: flowing } = useScroll({ target: listRef, offset: ["start 65%", "end 65%"] });
   const pinnedFill = useTransform(pinned, [0.08, 0.92], [0, 1], { clamp: true });
 
-  // Play once: the fill only ever moves forward, so scrolling back up leaves the timeline complete.
-  const highWater = useMotionValue(0);
-  useMotionValueEvent(pinnedFill, "change", (v) => {
-    if (isLg && v > highWater.get()) highWater.set(v);
-  });
-  useMotionValueEvent(flowing, "change", (v) => {
-    if (!isLg && v > highWater.get()) highWater.set(v);
-  });
-  const fill = useSpring(highWater, { stiffness: 160, damping: 32, restDelta: 0.001 });
+  // The fill follows the scroll both ways, so scrolling back up empties the line and dims the steps.
+  const progress = useTransform(() => (isLg ? pinnedFill.get() : flowing.get()));
+  const fill = useSpring(progress, { stiffness: 160, damping: 32, restDelta: 0.001 });
 
   useMotionValueEvent(fill, "change", (v) => {
-    const n = stops.filter((s) => v >= s - 0.005).length;
-    setReached((prev) => Math.max(prev, n));
+    setReached(stops.filter((s) => v >= s - 0.005).length);
   });
 
   const done = reduce ? process.length : reached;
