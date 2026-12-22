@@ -349,7 +349,7 @@ function MvpStage() {
   const signups = still ? 248 : users;
 
   return (
-    <div ref={ref} className="absolute inset-0 grid gap-4 p-5 sm:grid-cols-[1.2fr_1fr] sm:p-7">
+    <div ref={ref} className="absolute inset-0 grid gap-4 p-5 @lg:grid-cols-[1.2fr_1fr] @lg:p-7">
       {/* Sprint checklist */}
       <div className="flex flex-col rounded-2xl bg-[#0d0d0f] p-4 ring-1 ring-white/10">
         <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.15em] text-fog uppercase">
@@ -398,7 +398,7 @@ function MvpStage() {
       </div>
 
       {/* Timeline + launch status */}
-      <div className="hidden flex-col gap-4 sm:flex">
+      <div className="hidden flex-col gap-4 @lg:flex">
         <div className="rounded-2xl bg-[#0d0d0f] p-4 ring-1 ring-white/10">
           <span className="font-mono text-[10px] tracking-[0.15em] text-fog uppercase">Timeline</span>
           <div className="mt-4 flex items-center">
@@ -440,11 +440,129 @@ function MvpStage() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Stage 5 - Social: the week's posts go out and the reactions roll in */
+/* ------------------------------------------------------------------ */
+
+const week = [
+  { day: "M", post: true },
+  { day: "T", post: false },
+  { day: "W", post: true },
+  { day: "T", post: false },
+  { day: "F", post: true },
+  { day: "S", post: false },
+  { day: "S", post: true },
+];
+const TODAY = 4;
+const BEATS = 14;
+
+function SocialStage() {
+  const { ref, play, still } = usePlay();
+  const [beat, setBeat] = useState(0);
+
+  // Today's post is scheduled, goes live on the second beat, then likes and comments climb until the loop resets.
+  useEffect(() => {
+    if (!play) return;
+    let b = 0;
+    const id = setInterval(() => {
+      b = (b + 1) % BEATS;
+      setBeat(b);
+    }, 700);
+    return () => clearInterval(id);
+  }, [play]);
+
+  const t = still ? BEATS - 1 : beat;
+  const live = t >= 2;
+  const grow = live ? Math.pow((t - 1) / (BEATS - 2), 0.6) : 0;
+  const likes = Math.round(grow * 386);
+  const comments = Math.round(grow * 24);
+  const reply = t >= 7;
+
+  return (
+    <div ref={ref} className="absolute inset-0 flex flex-col gap-3 p-5 sm:p-7">
+      {/* This week's content calendar */}
+      <div className="rounded-2xl bg-[#0d0d0f] px-4 py-3 ring-1 ring-white/10">
+        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.15em] text-fog uppercase">
+          <span>This week</span>
+          <span className="text-white">4 posts</span>
+        </div>
+        <div className="mt-2.5 grid grid-cols-7 gap-1.5">
+          {week.map((d, i) => {
+            const done = d.post && (i < TODAY || (i === TODAY && live));
+            const now = i === TODAY && !live;
+            return (
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <span className="font-mono text-[9px] text-fog/70">{d.day}</span>
+                <span
+                  className={`size-2 rounded-full transition-[background-color,box-shadow] duration-500 ${
+                    done ? "bg-lime shadow-[0_0_8px_#c6ff3a]" : now ? "animate-pulse bg-lime/50" : d.post ? "ring-1 ring-white/25" : "bg-white/[0.06]"
+                  }`}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Today's post */}
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#0d0d0f] ring-1 ring-white/10">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5">
+          <span className="size-6 rounded-full bg-[conic-gradient(#c6ff3a,#38bdf8,#e879f9,#c6ff3a)] p-[1.5px]">
+            <span className="block size-full rounded-full bg-[#0d0d0f]" />
+          </span>
+          <span className="text-[11px] font-medium text-white">yourbrand</span>
+          <span
+            className={`ml-auto rounded-full px-2 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase transition-colors duration-500 ${
+              live ? "bg-lime text-ink" : "bg-white/10 text-fog"
+            }`}
+          >
+            {live ? "Posted" : "Scheduled"}
+          </span>
+        </div>
+        <div className="relative min-h-0 flex-1 bg-[linear-gradient(140deg,rgba(198,255,58,0.28),rgba(56,189,248,0.12)_55%,rgba(255,255,255,0.02))]">
+          <div className="absolute bottom-3 left-3.5 space-y-1.5">
+            <div className="h-2 w-28 rounded-full bg-white/80" />
+            <div className="h-2 w-16 rounded-full bg-white/40" />
+          </div>
+        </div>
+        <div className="flex items-center gap-4 px-3.5 py-2.5 text-[11px] text-zinc-300 tabular-nums">
+          <span className="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" className={`size-3.5 transition-colors duration-500 ${live ? "text-lime" : "text-fog"}`} fill="currentColor" aria-hidden>
+              <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21Z" />
+            </svg>
+            {likes}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" className="size-3.5 text-fog" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z" strokeLinejoin="round" />
+            </svg>
+            {comments}
+          </span>
+        </div>
+
+        {/* A comment lands */}
+        <div
+          className={`absolute right-3 bottom-11 flex items-center gap-2.5 rounded-2xl bg-white/[0.08] p-2.5 pr-3.5 ring-1 ring-white/15 backdrop-blur-md transition-[opacity,transform] duration-500 ease-spring ${
+            reply ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+          }`}
+        >
+          <span className="flex size-7 items-center justify-center rounded-full bg-lime text-[10px] font-bold text-ink">PS</span>
+          <span className="leading-tight">
+            <span className="block text-[10px] font-medium text-white">New comment</span>
+            <span className="block text-[10px] text-fog">“Booked my slot for Saturday!”</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const stages: Record<string, () => ReactNode> = {
   web: WebStage,
   mobile: MobileStage,
   ai: AiStage,
   mvp: MvpStage,
+  social: SocialStage,
 };
 
 /* ------------------------------------------------------------------ */
@@ -482,7 +600,7 @@ function Tile({ s, i, className = "", stageClass = "", horizontal = false }: { s
 
           <div
             aria-hidden
-            className={`relative shrink-0 overflow-hidden border-white/5 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:20px_20px] ${
+            className={`@container relative shrink-0 overflow-hidden border-white/5 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:20px_20px] ${
               horizontal ? "border-b lg:flex-[1.25] lg:border-b-0 lg:border-l" : "border-b"
             } ${stageClass}`}
           >
@@ -521,23 +639,24 @@ function Tile({ s, i, className = "", stageClass = "", horizontal = false }: { s
 /* ------------------------------------------------------------------ */
 
 export function Services() {
-  const [web, mobile, ai, mvp] = services;
+  const [web, mobile, ai, mvp, social] = services;
 
   return (
     <section id="services" className="py-20 md:py-32 lg:-scroll-mt-14 lg:py-40">
       <div className={container}>
         <SectionHead
-          title="Four crafts."
+          title="Five crafts."
           accent="Zero compromises."
-          body="Four disciplines, one team - so nothing gets lost between design, code, and launch."
+          body="Five disciplines, one team - so nothing gets lost between design, code, launch, and the posts that follow."
         />
 
-        {/* Bento: web and AI stack on the left, the phone runs tall on the right, MVP spans the base. */}
+        {/* Bento: web and AI stack on the left, the phone runs tall on the right, MVP and social share the base. */}
         <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
           <Tile s={web} i={0} className="md:col-span-2 lg:col-span-7" stageClass="h-64 sm:h-72" />
           <Tile s={mobile} i={1} className="lg:col-span-5 lg:row-span-2" stageClass="h-[26rem] lg:h-auto lg:min-h-[30rem] lg:flex-[2]" />
           <Tile s={ai} i={2} className="lg:col-span-7" stageClass="h-64" />
-          <Tile s={mvp} i={3} className="md:col-span-2 lg:col-span-12" stageClass="h-[19rem] sm:h-80" horizontal />
+          <Tile s={mvp} i={3} className="lg:col-span-7" stageClass="h-80" />
+          <Tile s={social} i={4} className="lg:col-span-5" stageClass="h-80" />
         </div>
       </div>
     </section>

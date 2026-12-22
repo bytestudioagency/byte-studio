@@ -3,7 +3,7 @@ import type { Icon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
-import { container, pricing, pricingIncludes, projects, site } from "@/lib/site";
+import { container, pricing, pricingAddon, pricingIncludes, projects, site } from "@/lib/site";
 import { Arrow, Button, Reveal, Rise, SectionHead, Shell } from "./ui";
 import { ProcessTimeline } from "./ProcessTimeline";
 import { WorkCard } from "./WorkCard";
@@ -262,6 +262,28 @@ export function Pricing() {
             );
           })}
         </div>
+
+        {/* Monthly add-on, kept apart from the flat-fee plans */}
+        <Reveal variant="tilt" className="mt-6 lg:mt-14">
+          <div className="relative flex flex-col gap-5 overflow-hidden rounded-[2rem] bg-coal p-7 pt-16 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] ring-1 ring-white/10 md:flex-row md:items-center md:gap-8 md:p-9 md:pl-28">
+            {/* Corner ribbon */}
+            <span className="pointer-events-none absolute top-[22px] -left-[38px] w-[150px] -rotate-45 bg-lime py-1 text-center font-mono text-[10px] font-semibold tracking-[0.2em] text-ink uppercase shadow-[0_0_24px_-4px_rgba(198,255,58,0.7)]">
+              Add-on
+            </span>
+            <div className="flex-1">
+              <h3 className="text-xl font-medium tracking-[-0.02em]">{pricingAddon.name}</h3>
+              <p className="mt-1.5 max-w-xl leading-relaxed text-pretty text-fog">{pricingAddon.body}</p>
+            </div>
+            <div className="flex flex-col gap-3 md:items-end">
+              <p className="font-medium tracking-[-0.03em] whitespace-nowrap">
+                {pricingAddon.price ? <span className="text-3xl">{pricingAddon.price}</span> : <span className="text-fog">Quoted on a call</span>}
+              </p>
+              <Button href={site.bookingUrl || "#contact"} variant="ghost" className="justify-between md:w-auto">
+                {pricingAddon.cta}
+              </Button>
+            </div>
+          </div>
+        </Reveal>
 
         <div className="mt-14 flex flex-col items-center gap-5 md:mt-20">
           <p className="font-mono text-[11px] tracking-[0.2em] text-fog uppercase">Every plan includes</p>

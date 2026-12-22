@@ -101,6 +101,7 @@ export const terms: LegalDoc = {
       heading: "Payment",
       body: [
         "Payment terms are set out in the scope and payment agreement we both sign before work begins. We accept UPI or bank transfer, and invoices are due within 7 days. Third-party costs such as hosting, domains, app store fees and paid services are billed to you directly by those providers and are not part of our fee.",
+        "The social media add-on is billed monthly in advance and either of us can end it with 30 days' notice. It covers content planning, design and posting only; we do not run paid ads.",
       ],
     },
     {

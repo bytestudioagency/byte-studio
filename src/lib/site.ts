@@ -13,7 +13,7 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/byte-studio/" },
   ] as { label: string; href: string }[],
   city: "", // TODO: optional, the city you work from, e.g. "Bengaluru". Added to the structured data when set.
-  updated: "2026-11-21", // the "last modified" date in the sitemap. Change it when the page copy changes.
+  updated: "2026-12-22", // the "last modified" date in the sitemap. Change it when the page copy changes.
 };
 
 // Search-engine copy for the home page.
@@ -30,7 +30,7 @@ export const hero = {
 };
 
 // Words on the spinning ring in the hero.
-export const heroBadge = ["Leads", "Orders", "Bookings", "Dashboards"];
+export const heroBadge = ["Leads", "Orders", "Bookings", "Dashboards", "Reach"];
 
 export const container = "mx-auto w-full max-w-[80rem] px-5 sm:px-8 md:px-10";
 
@@ -50,7 +50,7 @@ export const promises = [
   { value: "Flat", label: "Project fee, no hourly billing" },
 ];
 
-export const marquee = ["DREAM.", "BUILD.", "LAUNCH.", "THINK.", "DESIGN.", "CODE.", "SHIP.", "HUSTLE.", "MVP.", "VISION."];
+export const marquee = ["DREAM.", "BUILD.", "LAUNCH.", "THINK.", "DESIGN.", "CODE.", "SHIP.", "POST.", "GROW.", "HUSTLE.", "MVP.", "VISION."];
 
 // Real clients. `logo` is a file in /public; without one the name shows as a text mark.
 export const clients: { name: string; logo?: string }[] = [
@@ -83,7 +83,7 @@ export const whyPoints = {
     { title: "Scalable architecture", body: "Clean code that grows with you, so you never rebuild from scratch." },
     { title: "Talk to the builder", body: "No account managers, no handoffs. Just the person writing the code." },
     { title: "Modern stack", body: "Next.js, Express, PostgreSQL and Prisma. Proven tools, built to last." },
-    { title: "Full transparency", body: "Weekly updates and calls, so you never wonder what's happening." },
+    { title: "Site and socials in sync", body: "One team runs your website and your pages, so every post points back to where people can buy or book." },
   ],
 };
 
@@ -156,6 +156,15 @@ export const services = [
       "",
       "// ship the core, learn, then build the rest",
     ],
+  },
+  {
+    id: "social",
+    title: "Social media",
+    body: "Your social pages planned, designed and posted every month, so your brand stays active and every profile points back to your site.",
+    deliveredFor: "",
+    points: ["Monthly content calendar", "Post and reel designs", "Profile setup"],
+    file: "content/calendar.md",
+    code: [],
   },
 ];
 
@@ -482,12 +491,20 @@ export const pricing = [
   },
 ];
 
+// The add-on line under the three plans. Leave `price` empty to show "Quoted on a call" instead.
+export const pricingAddon = {
+  name: "Social media",
+  body: "Monthly content and posting for your social pages, run by our social media manager. Add it to any plan.",
+  price: "", // TODO: the monthly price, e.g. "₹8k/month"
+  cta: "Ask about it",
+};
+
 export const pricingIncludes = ["Flat project fee", "Signed scope up front", "Daily updates in Notion", "Weekly video call"];
 
 export const faqs = [
   {
     q: "How big is your team and what experience do you have?",
-    a: "We are a team of six. Five developers have at least 5 years of experience and have shipped over 20 products. Our UI/UX lead has 8 years of experience and has delivered more than 1,000 screens.",
+    a: "We are a team of four: three developers who design, build and ship your product, and a social media manager who runs your social pages.",
   },
   {
     q: "Do I need technical knowledge to work with you?",
@@ -499,7 +516,11 @@ export const faqs = [
   },
   {
     q: "How does pricing work?",
-    a: "A flat project fee based on scope - Launch, Operate, or Platform. No hourly billing, no surprise invoices.",
+    a: "A flat project fee based on scope - Launch, Operate, or Platform. No hourly billing, no surprise invoices. Social media is a separate monthly add-on.",
+  },
+  {
+    q: "Do you handle social media?",
+    a: "Yes. Our social media manager plans, designs and posts your content every month as an add-on to any plan. We don't run paid ads.",
   },
   {
     q: "Do you sign a contract?",
