@@ -1,6 +1,6 @@
 // Turns the raw portfolio screenshots into glossy, presentation-style mockups.
 //
-//   node scripts/glossy-shots.mjs
+//   node scripts/glossy-shots.mjs [project]   (e.g. turant; omit to rebuild every project)
 //
 // Reads  public/portfolio/<project>/<n>.png  (the screenshots with the flat browser frame baked in),
 // cuts the page out of that frame, and re-composes it on a lit gradient backdrop with a glass browser
@@ -285,8 +285,12 @@ async function buildPhone(file, { accent }, noise) {
   return sharp(backdrop(accent)).composite(layers).webp({ quality: 86, effort: 6 });
 }
 
+const only = process.argv[2];
+if (only && !PROJECTS[only]) throw new Error(`Unknown project "${only}". Use one of: ${Object.keys(PROJECTS).join(", ")}`);
+
 const noise = await grain();
 for (const [dir, cfg] of Object.entries(PROJECTS)) {
+  if (only && dir !== only) continue;
   const folder = path.join(ROOT, dir);
   if (!fs.existsSync(folder)) continue;
   for (const f of fs.readdirSync(folder).filter((n) => /\.(png|jpe?g)$/.test(n))) {
