@@ -1,4 +1,4 @@
-import { faqs, seo, services, site } from "@/lib/site";
+import { faqs, products, seo, services, site } from "@/lib/site";
 
 type Data = Record<string, unknown>;
 
@@ -14,7 +14,7 @@ export function JsonLd({ data }: { data: Data }) {
 
 const orgId = `${site.url}/#organization`;
 
-/** The studio, the website and the FAQ, for the home page. */
+/** The studio, the website, our own products and the FAQ, for the home page. */
 export function homeJsonLd(): Data {
   return {
     "@context": "https://schema.org",
@@ -41,6 +41,18 @@ export function homeJsonLd(): Data {
         publisher: { "@id": orgId },
         inLanguage: "en-IN",
       },
+      ...Object.values(products).map((p) => ({
+        "@type": "SoftwareApplication",
+        "@id": `${site.url}/#${p.id}`,
+        name: p.name,
+        url: p.href,
+        description: p.pitch,
+        image: `${site.url}${p.schema.image}`,
+        applicationCategory: p.schema.category,
+        operatingSystem: p.schema.os,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        publisher: { "@id": orgId },
+      })),
       {
         "@type": "FAQPage",
         "@id": `${site.url}/#faq`,

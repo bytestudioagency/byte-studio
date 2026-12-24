@@ -13,7 +13,7 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/byte-studio/" },
   ] as { label: string; href: string }[],
   city: "", // TODO: optional, the city you work from, e.g. "Bengaluru". Added to the structured data when set.
-  updated: "2026-12-22", // the "last modified" date in the sitemap. Change it when the page copy changes.
+  updated: "2026-12-24", // the "last modified" date in the sitemap. Change it when the page copy changes.
 };
 
 // Search-engine copy for the home page.
@@ -38,6 +38,7 @@ export const nav = [
   { label: "Work", href: "#work" },
   { label: "Why us", href: "#why" },
   { label: "Services", href: "#services" },
+  { label: "Products", href: "#products" },
   { label: "Process", href: "#process" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
@@ -443,6 +444,54 @@ export const projects: Project[] = [
       { value: "7", label: "Marketing campaign types" },
     ],
   },
+];
+
+// Software we own and run ourselves, shown before the process section. Client projects are in `projects` above.
+export const productsSection = {
+  title: "We build our own",
+  accent: "products too.",
+  body: "Designed, launched and run by the same team that will build yours.",
+  closing: "Have a product idea of your own?",
+};
+
+type Product = {
+  id: string;
+  name: string;
+  accent: string;
+  href: string;
+  pitch: string;
+  facts: string[];
+  schema: { image: string; category: string; os: string }; // for the search-engine structured data
+};
+
+// Each product has its own hand-built scene in src/components (CamoraScene, AgencyScene). Images live in /public/products.
+export const products = {
+  camora: {
+    id: "camora",
+    name: "Camora",
+    accent: "#7d95ff",
+    href: "https://www.getcamora.in",
+    pitch: "Your Android phone is the better webcam.",
+    facts: ["Works in Zoom, Meet, Teams and OBS", "Over USB or Wi-Fi, never through a cloud"],
+    schema: { image: "/products/camora-desktop.webp", category: "MultimediaApplication", os: "Android, Windows 11, Ubuntu" },
+  },
+  agencytrack: {
+    id: "agencytrack",
+    name: "AgencyTrack",
+    accent: "#34d399",
+    href: "https://agencytrack.site",
+    pitch: "Run your whole agency from one place.",
+    facts: ["Leads, projects, payments and GST-ready invoices", "A portal where clients approve work"],
+    schema: { image: "/products/agencytrack.webp", category: "BusinessApplication", os: "Web" },
+  },
+} satisfies Record<string, Product>;
+
+// The ticket that travels down the cable in the AgencyTrack scene. Sample data from AgencyTrack's own site.
+export const agencyStops = [
+  { stop: "Lead", title: "Juniper Lane", value: "₹1,20,000", detail: "New enquiry from Instagram" },
+  { stop: "Project", title: "Brand Website Revamp", value: "65%", detail: "Due 15 Aug", progress: 65 },
+  { stop: "Invoice", title: "INV-2026-058", value: "₹47,200", detail: "Includes 18% GST" },
+  { stop: "Paid", title: "INV-2026-058", value: "₹47,200", detail: "Received 14 Jul", paid: true },
 ];
 
 export const process = [

@@ -33,12 +33,12 @@ export function Work() {
       <div className={container}>
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHead
-            title="Live products,"
+            title="Client work,"
             accent="not slide decks."
             body="Systems we designed, built and put in real users' hands, from store back offices to villa booking platforms."
           />
           <Reveal>
-            <p className="font-mono text-[11px] tracking-[0.2em] text-fog uppercase">{total} selected products</p>
+            <p className="font-mono text-[11px] tracking-[0.2em] text-fog uppercase">{total} selected projects</p>
           </Reveal>
         </div>
 

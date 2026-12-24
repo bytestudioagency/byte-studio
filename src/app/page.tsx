@@ -4,6 +4,7 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Nav } from "@/components/Nav";
+import { Products } from "@/components/Products";
 import { Services } from "@/components/Services";
 import { WhyPoints } from "@/components/WhyPoints";
 import { WhyUs } from "@/components/WhyUs";
@@ -24,6 +25,7 @@ export default function Home() {
         <WhyPoints />
         <Services />
         <Marquee />
+        <Products />
         <Process />
         <WhyUs />
         <Pricing />
