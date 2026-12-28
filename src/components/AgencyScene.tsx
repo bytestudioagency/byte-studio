@@ -1,6 +1,6 @@
 "use client";
 
-import { m, useMotionValueEvent, useScroll } from "motion/react";
+import { m, useInView, useMotionValueEvent, useScroll } from "motion/react";
 import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import { agencyStops, products } from "@/lib/site";
@@ -18,7 +18,11 @@ export function AgencyScene({ powered }: { powered: boolean }) {
   const reduced = useReduced();
   const [reached, setReached] = useState<number | null>(null);
   const stop = reached ?? (reduced ? LAST : 0);
-  const open = stop >= 1; // the dashboard wakes up at "Project"
+  // The dashboard wakes up at "Project". Below lg the stops sit under it, so by then the name would be off screen: there it
+  // wakes as the name reaches mid-screen instead. The marker is hidden on lg, so this stays false there.
+  const wake = useRef<HTMLSpanElement>(null);
+  const awake = useInView(wake, { margin: "99999px 0px -50% 0px" });
+  const open = stop >= 1 || awake;
   const ticket = agencyStops[stop];
 
   const { scrollYProgress } = useScroll({ target: track, offset: [`start ${CABLE_LINE}`, `end ${CABLE_LINE}`] });
@@ -38,7 +42,8 @@ export function AgencyScene({ powered }: { powered: boolean }) {
 
   return (
     <article style={{ "--accent": product.accent } as CSSProperties}>
-      <div className="@container">
+      <div className="@container relative">
+        <span ref={wake} aria-hidden className="absolute top-0 h-px w-px lg:hidden" />
         <h3
           className={`text-center text-[17.5cqw] leading-[0.95] font-medium tracking-[-0.06em] transition-[color,text-shadow] duration-1000 ease-spring select-none motion-reduce:transition-none ${
             open ? "text-accent [text-shadow:0_0_1.2em_color-mix(in_oklab,var(--accent)_45%,transparent)]" : "text-zinc-800"
@@ -49,7 +54,7 @@ export function AgencyScene({ powered }: { powered: boolean }) {
       </div>
 
       <div className="relative -mt-[3vw] lg:-mt-10">
-        {/* The dashboard leans back until the cable reaches "Project", then faces you. */}
+        {/* The dashboard leans back until it wakes up, then faces you. */}
         <div className="[perspective:1600px] lg:absolute lg:top-0 lg:left-0 lg:w-[70%]">
           <Image
             src="/products/agencytrack.webp"
@@ -116,6 +121,7 @@ export function AgencyScene({ powered }: { powered: boolean }) {
                   </span>
                 )}
                 <p className="mt-2 text-sm text-zinc-600">{ticket.detail}</p>
+                {/* On phones the amount fills the card, so the stamp is smaller and sits in the top corner. */}
                 {ticket.paid && (
                   <m.span
                     aria-hidden
@@ -123,7 +129,7 @@ export function AgencyScene({ powered }: { powered: boolean }) {
                     initial={reduced ? false : { opacity: 0, scale: 2, rotate: -24 }}
                     animate={{ opacity: 1, scale: 1, rotate: -10 }}
                     transition={{ duration: 0.4, delay: 0.25, ease: EASE }}
-                    className="absolute top-1/2 right-0 rounded-lg border-[3px] border-emerald-700 px-2 py-0.5 text-lg font-bold tracking-wide text-emerald-700 lg:right-2 lg:px-3 lg:py-1 lg:text-2xl"
+                    className="absolute top-2.5 -right-2.5 rounded-md border-2 border-emerald-700 px-1.5 text-sm font-bold tracking-wide text-emerald-700 sm:top-1/2 sm:right-2 sm:rounded-lg sm:border-[3px] sm:px-3 sm:py-1 sm:text-2xl"
                   >
                     PAID
                   </m.span>
