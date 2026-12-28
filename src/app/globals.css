@@ -128,6 +128,115 @@ body::after {
   animation: hero-rise 1s var(--ease-spring) both;
 }
 
+/* ------------------------------ Testimonial papers ------------------------------ */
+/* Highlighter: a lime band that sweeps through the phrase, line by line, once its paper has landed. */
+.highlighter {
+  color: inherit;
+  background: linear-gradient(var(--color-lime), var(--color-lime)) no-repeat 0 60% / 0% 88%;
+  transition: background-size 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.75s;
+}
+[data-landed] .highlighter {
+  background-size: 100% 88%;
+}
+
+/* Golden push pin, seen from the front: a wide collar with a raised cap, and a shadow falling on the paper.
+   It drives in once the paper has landed. */
+.push-pin {
+  position: absolute;
+  top: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 33%, #fff 0 5%, rgb(255 255 255 / 0) 20%),
+    radial-gradient(circle at 50% 46%, #ffdf6b 0, #f7c52f 26%, #e0a312 39%, #a86f06 43%, rgb(168 111 6 / 0) 48%),
+    linear-gradient(135deg, #fff3b8 8%, #ffd34d 34%, #dc9c10 68%, #f6c945 96%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(140 90 5 / 0.55),
+    3px 7px 6px rgb(5 5 5 / 0.4),
+    1px 2px 2px rgb(5 5 5 / 0.35);
+  pointer-events: none;
+  opacity: 0;
+  scale: 2;
+  transition:
+    scale 0.3s cubic-bezier(0.5, 0, 0.2, 1) 0.45s,
+    opacity 0.15s linear 0.45s;
+}
+[data-pin="left"] .push-pin {
+  left: 12px;
+}
+[data-pin="right"] .push-pin {
+  right: 12px;
+}
+[data-landed] .push-pin {
+  opacity: 1;
+  scale: 1;
+}
+/* Pinned papers hang from the pin, so they tilt and swing around it. */
+@media (width < 64rem) {
+  .pinned[data-pin="left"] {
+    transform-origin: 25px 5px;
+  }
+  .pinned[data-pin="right"] {
+    transform-origin: calc(100% - 25px) 5px;
+  }
+  [data-landed] .pinned {
+    animation: pin-swing 1.8s ease-in-out 0.65s;
+  }
+}
+@keyframes pin-swing {
+  20% {
+    transform: rotate(1.6deg);
+  }
+  45% {
+    transform: rotate(-1deg);
+  }
+  70% {
+    transform: rotate(0.5deg);
+  }
+}
+
+/* Invoice torn off the roll: a zigzag bottom edge. */
+.torn {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+
+/* Ticket: a notch at each end of the tear line, plus the perforation between them.
+   The stub is 6rem tall at the bottom on phones and 11rem wide on the right from sm up. */
+.ticket {
+  --notch: #0000 11px, #000 11.5px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  mask:
+    radial-gradient(circle at 0 calc(100% - 6rem), var(--notch)),
+    radial-gradient(circle at 100% calc(100% - 6rem), var(--notch));
+  mask-composite: intersect;
+}
+.ticket::before {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  bottom: 6rem;
+  left: 1.25rem;
+  border-top: 2px dashed rgb(5 5 5 / 0.35);
+}
+@media (min-width: 40rem) {
+  .ticket {
+    mask:
+      radial-gradient(circle at calc(100% - 11rem) 0, var(--notch)),
+      radial-gradient(circle at calc(100% - 11rem) 100%, var(--notch));
+    mask-composite: intersect;
+  }
+  .ticket::before {
+    top: 1.25rem;
+    right: 11rem;
+    bottom: 1.25rem;
+    left: auto;
+    border-top: 0;
+    border-left: 2px dashed rgb(5 5 5 / 0.35);
+  }
+}
+
 /* ------------------------------ Route transitions ------------------------------ */
 /* Pages lift out and settle in; the nav keeps its own snapshot so it never flickers. */
 ::view-transition-old(.page) {

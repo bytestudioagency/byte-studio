@@ -6,6 +6,7 @@ import { Marquee } from "@/components/Marquee";
 import { Nav } from "@/components/Nav";
 import { Products } from "@/components/Products";
 import { Services } from "@/components/Services";
+import { Testimonials } from "@/components/Testimonials";
 import { WhyPoints } from "@/components/WhyPoints";
 import { WhyUs } from "@/components/WhyUs";
 import { Contact, Footer, Pricing, Process, Work } from "@/components/Sections";
@@ -28,6 +29,7 @@ export default function Home() {
         <Products />
         <Process />
         <WhyUs />
+        <Testimonials />
         <Pricing />
         <Faq />
         <Contact />

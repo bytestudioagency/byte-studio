@@ -61,6 +61,48 @@ export const clients: { name: string; logo?: string }[] = [
   { name: "Stayfinder", logo: "/companies/stayfinder.svg" },
 ];
 
+export const testimonialsSection = {
+  title: "Don't take our word for it.",
+  accent: "Take theirs.",
+};
+
+// Client quotes, worded with the clients' approval. `mark` is the phrase that gets the lime highlighter and must appear
+// exactly as written in the quote. `project` is the id of the case study the paper links to.
+export const testimonials = {
+  turant: {
+    company: "Turant",
+    kind: "Mobile app",
+    project: "turant",
+    quote:
+      "We needed a mobile app that was a full social platform, not just a place to read news. Byte Studio built posting for text, photos and video, feeds matched to language and location, and one admin for moderation and ads.",
+    mark: "a full social platform",
+  },
+  stayfinder: {
+    company: "Stay Finder",
+    kind: "Web app",
+    project: "stayfinder",
+    quote:
+      "We needed real online bookings and payments, not just a listings page. Byte Studio built the whole web app, from browsing villas to booking them. Now our team manages every booking from one dashboard.",
+    mark: "every booking from one dashboard",
+  },
+  apna: {
+    company: "Apna Store",
+    person: "Abhishek Bamnote",
+    project: "apna-store",
+    quote:
+      "We were running the store on spreadsheets. Byte Studio replaced them with one web app for our storefront, stock and billing. Now the whole business runs from one place, and we always know what's in stock.",
+    mark: "the whole business runs from one place",
+  },
+  keanas: {
+    company: "Keanas Clinic",
+    person: "Keya Biswas",
+    project: "keanas-skin-clinic",
+    quote:
+      "We wanted a simple, credible page to show our treatments and doctors. Byte Studio built us a fast landing page that puts our doctors and Google rating up front and makes 40+ treatments easy to browse.",
+    mark: "makes 40+ treatments easy to browse",
+  },
+};
+
 export const whyUs = {
   them: "Typical agency",
   rows: [
