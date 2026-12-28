@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ScrollProgress } from "@/components/ui";
@@ -47,6 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Route changes are transitions, so every navigation plays the .page lift (globals.css). */}
           <ViewTransition default="page">{children}</ViewTransition>
         </MotionProvider>
+        <Suspense>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

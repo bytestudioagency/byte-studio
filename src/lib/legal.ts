@@ -6,7 +6,7 @@ import { site } from "./site";
 export const legal = {
   entity: "Byte Studio", // TODO: your registered business name, if it differs from the brand
   courts: "India", // TODO: the city whose courts handle disputes, e.g. "Bengaluru, India"
-  updated: "21 November 2026", // change this whenever the text below changes
+  updated: "28 December 2026", // change this whenever the text below changes
 };
 
 /** How to reach us: the email if one is set, otherwise the social profiles. */
@@ -32,7 +32,17 @@ export const privacy: LegalDoc = {
     {
       heading: "What this website collects",
       body: [
-        "This site has no sign-up, no contact form, no advertising trackers and no analytics cookies.",
+        "This site has no sign-up, no contact form, no advertising trackers and no cookies.",
+        "We use an analytics provider, PostHog, to see how the site is used. It records:",
+        [
+          "Pages and sections viewed, and how far you scroll",
+          "Clicks on booking, email, project and outside links, FAQ questions opened, and our email address being copied",
+          "The site or link that brought you here",
+          "Your device, browser, screen size, language and time zone, and your approximate location, worked out from your IP address",
+        ],
+        "This is tied to a random number kept in your browser until you close the tab, not to your name or email address. We do not record your screen.",
+        "If one of our team sent you a link to this site, the link carries that team member's name, the channel they used and the campaign. We keep those in your browser for 30 days so we know whose message led to a visit, and pass them to our scheduling provider if you go on to book a call.",
+        `To turn all of this off in your browser, open ${site.url}/?notrack=1. We also respect the Do Not Track and Global Privacy Control browser settings.`,
         "Like every website, ours is served by a hosting provider that keeps short-lived technical logs (IP address, browser type, pages requested, time) to keep the service secure and running.",
       ],
     },
@@ -53,7 +63,7 @@ export const privacy: LegalDoc = {
       heading: "Who we share it with",
       body: [
         "We do not sell or rent personal information. We share it only with the service providers we need to run the business, each limited to what their job requires:",
-        ["Website hosting", "Email", "Call scheduling", "Invoicing and accounting"],
+        ["Website hosting", "Website analytics", "Email", "Call scheduling", "Invoicing and accounting"],
         "We may also disclose information when the law requires it.",
       ],
     },
@@ -72,7 +82,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Changes to this policy",
       body: [
-        "If we change how we handle personal information, for example by adding analytics to this site, we will update this page and the date at the top before the change takes effect.",
+        "If we change how we handle personal information, for example by adding a contact form to this site, we will update this page and the date at the top before the change takes effect.",
       ],
     },
   ],

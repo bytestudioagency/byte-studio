@@ -1,6 +1,6 @@
 # Byte Studio launch checklist
 
-Last updated 21 November 2026.
+Last updated 28 December 2026.
 
 What still has to be done by hand before and after the site goes live. Tick items off as you go.
 
@@ -48,7 +48,8 @@ The privacy policy also promises to delete enquiries that do not become projects
 - [ ] **Test the structured data.** Paste the home page and one case study URL into Google's [Rich Results Test](https://search.google.com/test/rich-results) and confirm it reads the studio details, the FAQ and the breadcrumb with no errors.
 - [ ] **Keep the sitemap dates current.** When you change the page copy or a case study, update `site.updated` in `src/lib/site.ts`. Legal pages use `legal.updated`.
 - [ ] **Check the share preview.** Paste the live link into WhatsApp, LinkedIn or Slack and confirm the preview card shows.
-- [ ] **Keep the privacy policy true.** It says the site has no analytics, no cookies and no forms. If you add any of these, update the policy and the date in `legal.updated` first.
+- [ ] **Turn on analytics.** Create a PostHog project and set its key in Vercel. Steps are in `docs/outreach-tracking.md`.
+- [ ] **Keep the privacy policy true.** It says the site uses cookieless PostHog analytics, and has no cookies and no forms. If you change what is tracked or add any of these, update the policy and the date in `legal.updated` first.
 
 ## Known gap
 

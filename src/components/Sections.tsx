@@ -197,6 +197,7 @@ export function Pricing() {
                   }`}
                 >
                   <div
+                    data-plan={p.name}
                     className={`relative flex h-full flex-col overflow-hidden rounded-[calc(2rem-0.375rem)] p-7 md:p-9 lg:p-7 xl:p-9 ${
                       f ? "bg-lime text-ink" : "bg-coal shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
                     }`}
